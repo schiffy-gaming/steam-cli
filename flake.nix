@@ -44,6 +44,8 @@
       in {
         default = pkgs.mkShell {
           packages = [
+            btrc.packages.${system}.btrc-build-shell
+            btrc.packages.${system}.btrc-format-shell
             btrc.packages.${system}.btrcpy
             btrc.packages.${system}.btrc-native-plan
             pkgs.pkg-config

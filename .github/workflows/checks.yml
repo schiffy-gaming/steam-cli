@@ -13,7 +13,7 @@ concurrency:
 jobs:
   # What the owner's machines already passed for this exact commit (btrci, .github/ci/local.json).
   local:
-    uses: btr-apps/btrci/.github/workflows/local-passes.yml@46bebec22a3affc1be02f115640488afdbbcf31a
+    uses: btr-apps/btrci/.github/workflows/local-passes.yml@304ea1ab1134494da391ceaa9e8981959cedb5e7
     permissions:
       statuses: read
 

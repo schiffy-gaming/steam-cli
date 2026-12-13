@@ -2,8 +2,9 @@
  * what is refused. Bytes and files only, so every target runs it. */
 
 import Library.System.FileSystem;
-import Steam.SteamShortcuts;
 import Library.Testing;
+
+import Steam.SteamShortcuts;
 
 void text(Bytes out, string value) {
 	out.appendBytes(Bytes.fromString(value));
