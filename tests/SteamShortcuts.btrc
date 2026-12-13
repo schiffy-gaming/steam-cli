@@ -86,7 +86,7 @@ void testANewShortcut() {
 	SteamShortcut read = found;
 	Expect.isTrue(read.runs("/bin/chrome") && read.id == made.id && read.icon.isEmpty(), "read back as written");
 	Expect.isTrue(again.find("chrome") == null, "names are compared exactly");
-	Expect.strEq(SteamShortcut.create("Semu", "/opt/semu/semu", "/home/deck").startDirectory, "\"/home/deck\"");
+	Expect.strEq(SteamShortcut.create("BTREmu", "/opt/btremu/btremu", "/home/deck").startDirectory, "\"/home/deck\"");
 }
 
 void testEntriesStayAsTheyAre() {

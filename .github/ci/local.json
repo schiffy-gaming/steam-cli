@@ -6,7 +6,7 @@
     },
     "unit": {
       "platform": "linux-x86_64",
-      "run": "ci/checks.sh unit"
+      "run": ".github/ci/checks.sh unit"
     }
   }
 }

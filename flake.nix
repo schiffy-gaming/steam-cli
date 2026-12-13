@@ -2,7 +2,7 @@
   description = "Steam: non-Steam shortcuts.vdf and Steam library helpers in BTRC";
 
   inputs = {
-    btrc.url = "github:schiffy91/btrc";
+    btrc.url = "github:btr-apps/btrc";
     nixpkgs.follows = "btrc/nixpkgs";
   };
 

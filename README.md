@@ -1,5 +1,7 @@
 # Steam
 
+[github.com/schiffy-gaming/steam-cli](https://github.com/schiffy-gaming/steam-cli)
+
 A BTRC library package for reading, updating, and writing Steam's binary `shortcuts.vdf` files and resolving grid artwork paths without losing untouched fields.
 
 `import Steam;` exposes `Steam.SteamShortcuts` with `SteamShortcuts` (a profile's `shortcuts.vdf`) and `SteamShortcut` (individual shortcut entries, `launchUrl()`, and Steam grid artwork paths).
@@ -38,11 +40,11 @@ for file in SteamShortcuts.files(steamRoot) {
 
 ## Packaging, platforms, and tests
 
-This repository exports a BTRC library package (`exports = ["Steam", "SteamShortcuts"]` in `btrc.toml`); there is no standalone CLI binary. Consume it as a Nix flake input and `[dependencies]` path in `btrc.toml`.
+This repository exports a BTRC library package (`exports = ["Steam", "SteamShortcuts"]` in `btrc.toml`); there is no standalone CLI binary. Consume it as a Nix flake input (`github:schiffy-gaming/steam-cli`) and a `[dependencies]` path in `btrc.toml`.
 
 Flake checks and dev shells build on `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`, and `x86_64-darwin`:
 
 ```sh
-nix flake check --print-build-logs
-./ci/checks.sh
+btrc-build task lint   # nix flake check --no-build
+btrc-build task unit   # build and run the tests (.github/ci/checks.sh unit)
 ```

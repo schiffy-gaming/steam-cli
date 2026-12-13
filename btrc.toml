@@ -3,3 +3,11 @@ manifest-version = 1
 [package]
 name = "Steam"
 exports = ["Steam", "SteamShortcuts"]
+
+[task.lint]
+description = "Evaluate the flake without building"
+cmd = ["nix", "flake", "check", "--no-build"]
+
+[task.unit]
+description = "Build and run the shortcuts.vdf and facade tests"
+cmd = [".github/ci/checks.sh", "unit"]

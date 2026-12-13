@@ -11,9 +11,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # What the owner's machines already passed for this exact commit (ci-local, .github/ci/local.json).
+  # What the owner's machines already passed for this exact commit (btrci, .github/ci/local.json).
   local:
-    uses: schiffy91/ci-local/.github/workflows/local-passes.yml@46bebec22a3affc1be02f115640488afdbbcf31a
+    uses: btr-apps/btrci/.github/workflows/local-passes.yml@46bebec22a3affc1be02f115640488afdbbcf31a
     permissions:
       statuses: read
 
@@ -29,4 +29,4 @@ jobs:
         run: nix flake check --no-build
       - name: unit checks
         if: ${{ !contains(fromJSON(needs.local.outputs.passed), 'local/linux-x86_64/unit') }}
-        run: ci/checks.sh unit
+        run: .github/ci/checks.sh unit
